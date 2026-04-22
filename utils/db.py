@@ -1,5 +1,6 @@
 import sqlite3
 from datetime import datetime
+import sqlite3
 
 DB_PATH = "violations.db"
 
@@ -50,3 +51,21 @@ def insert_violation(plate_number, image_path):
     conn.close()
 
     print(f"[DB] Added → Plate: {plate_number}, Image: {image_path}, Time: {timestamp}")
+
+
+def add_violation(plate):
+    conn = sqlite3.connect("violations.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS violations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        plate TEXT,
+        fine INTEGER
+    )
+    """)
+
+    cursor.execute("INSERT INTO violations (plate, fine) VALUES (?, ?)", (plate, 5000))
+
+    conn.commit()
+    conn.close()
